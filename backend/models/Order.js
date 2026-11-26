@@ -382,7 +382,6 @@ const orderSchema = new mongoose.Schema(
       type: String,
       unique: true,
       required: true,
-      index: true,
       trim: true,
     },
 
@@ -1003,10 +1002,6 @@ orderSchema.index({
 });
 
 orderSchema.index({
-  orderNumber: 1,
-});
-
-orderSchema.index({
   status: 1,
   createdAt: -1,
 });
@@ -1022,10 +1017,6 @@ orderSchema.index({
 
 orderSchema.index({
   "payment.status": 1,
-});
-
-orderSchema.index({
-  "shipping.shiprocketOrderId": 1,
 });
 
 module.exports = mongoose.model("Order", orderSchema);

@@ -59,6 +59,13 @@ const exhibitionRoutes = require("./routes/exhibitions");
 
 const app = express();
 
+/*
+|--------------------------------------------------------------------------
+| Trust Proxy (for Nginx reverse proxy & express-rate-limit)
+|--------------------------------------------------------------------------
+*/
+app.set("trust proxy", 1);
+
 const PORT = process.env.PORT || 5001;
 
 /*
